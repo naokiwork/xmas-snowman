@@ -744,7 +744,7 @@
     dragging = true;
     pointer.x = e.clientX;
     pointer.y = e.clientY;
-    cv.setPointerCapture(e.pointerId);
+    try { cv.setPointerCapture(e.pointerId); } catch { /* 取れなくても動く */ }
   });
   cv.addEventListener('pointermove', (e) => {
     pointer.x = e.clientX;
