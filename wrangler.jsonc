@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers（静的アセット）設定
+  "name": "xmas-snowman",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リンクプレビュー画像 public/og.png（1200x630）の元。ゲーム本体の描画関数を借りて描く -->
+<style>html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#cfe3f5}#og{position:fixed;inset:0;z-index:99}</style>
+</head><body>
+<canvas id="game" hidden></canvas>
+<div hidden><header id="hud"><div id="phaseTitle"></div><div id="phaseSub"></div><div class="meter"><div id="meterBar"></div><span id="meterText"></span></div></header>
+<button id="btnGo"></button><button id="btnSound"></button>
+<section id="decor"><button id="btnRandom"></button><div id="decorRows"></div><button id="btnFinish"></button></section>
+<div id="doneModal"><img id="doneImg"><input id="snowName"><p id="doneText"></p><button id="btnSave"></button><button id="btnShare"></button><button id="btnAgain"></button><button id="btnBack"></button></div><div id="toast"></div></div>
+<canvas id="og" width="1200" height="630"></canvas>
+<script src="../public/app.js"></script>
+<script>
+  const { drawScene, drawSnowman, look } = window.snowmanArt;
+  const g = document.getElementById('og').getContext('2d');
+  drawScene(g, 1200, 630, 540, 200);
+  Object.assign(look, { eyes: 'sparkle', hat: 'santa', scarf: 'red', arms: 'mitten' });
+  drawSnowman(g, 900, 540, 120, 82, -0.04, 0, 0);
+  g.font = 'bold 96px "Hiragino Maru Gothic ProN", sans-serif';
+  g.fillStyle = '#1f2f45';
+  g.strokeStyle = '#fff';
+  g.lineWidth = 14;
+  g.lineJoin = 'round';
+  for (const [t, y] of [['雪だるま', 200], ['ころがし', 310]]) { g.strokeText(t, 70, y); g.fillText(t, 70, y); }
+  g.font = 'bold 36px "Hiragino Maru Gothic ProN", sans-serif';
+  g.fillStyle = '#2a6fdb';
+  g.strokeText('ころがして、重ねて、飾ろう ⛄', 76, 390);
+  g.fillText('ころがして、重ねて、飾ろう ⛄', 76, 390);
+</script>
+</body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#cfe3f5">
+  <title>雪だるまころがし ⛄</title>
+  <meta name="description" content="雪原で雪玉をころがして大きくして、重ねて、飾って。自分だけの雪だるまをつくろう。">
+  <meta property="og:title" content="雪だるまころがし ⛄">
+  <meta property="og:description" content="雪玉をころがして、重ねて、飾って。自分だけの雪だるまをつくろう。">
+  <meta property="og:image" content="/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛄</text></svg>">
+  <link rel="stylesheet" href="/style.css?v=1">
+</head>
+<body>
+  <canvas id="game" aria-label="雪原。ドラッグして雪玉をころがす"></canvas>
+
+  <header class="hud" id="hud">
+    <div class="hud-title" id="phaseTitle">① 体をつくろう</div>
+    <div class="hud-sub" id="phaseSub">雪玉をドラッグしてころがすと、雪がついて大きくなるよ</div>
+    <div class="meter"><div class="meter-bar" id="meterBar"></div><span id="meterText">直径 20cm</span></div>
+  </header>
+  <button type="button" class="btn-go" id="btnGo" disabled>これで決定！</button>
+  <button type="button" class="btn-sound" id="btnSound" aria-label="音のオン/オフ">🔊</button>
+
+  <section class="decor" id="decor" hidden>
+    <div class="decor-head">
+      <b>飾りつけ</b>
+      <button type="button" class="chip" id="btnRandom">🎲 おまかせ</button>
+    </div>
+    <div class="decor-rows" id="decorRows"></div>
+    <button type="button" class="btn-main" id="btnFinish">⛄ 完成！</button>
+  </section>
+
+  <div class="modal" id="doneModal" hidden>
+    <div class="modal-card">
+      <img id="doneImg" alt="完成した雪だるま">
+      <label class="name-label">なまえ <input id="snowName" maxlength="12" placeholder="例：ゆきお"></label>
+      <p class="done-text" id="doneText"></p>
+      <div class="done-btns">
+        <button type="button" class="btn-main" id="btnSave">📷 画像を保存</button>
+        <button type="button" class="btn-sub" id="btnShare">📤 シェア</button>
+        <button type="button" class="btn-sub" id="btnAgain">もう一度つくる</button>
+      </div>
+      <button type="button" class="btn-text" id="btnBack">飾りつけにもどる</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js?v=1"></script>
+</body>
+</html>
