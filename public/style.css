@@ -91,3 +91,14 @@ body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none
 /* 画面が低い端末でも、ポップアップの上下が切れずにスクロールできるように */
 .modal > * { margin: auto; flex-shrink: 0; }
 .btn-go { white-space: nowrap; }
+
+/* おもちゃ箱（ほかのクリスマスアプリ）へのリンク */
+.hub-link { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 12px; color: inherit; opacity: .85; font-size: .88rem; font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
+.hub-link:hover { opacity: 1; }
+.modal .hub-link, .modal-card .hub-link { display: flex; margin: 10px auto 0; }
+.hub-foot { text-align: center; margin: 8px 0 0; }
+
+/* 「視差効果を減らす」設定のときは、くり返す動きとゆれを止める */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

@@ -8,10 +8,16 @@
   <meta name="description" content="雪原で雪玉をころがして大きくして、重ねて、飾って。自分だけの雪だるまをつくろう。">
   <meta property="og:title" content="雪だるまころがし ⛄">
   <meta property="og:description" content="雪玉をころがして、重ねて、飾って。自分だけの雪だるまをつくろう。">
-  <meta property="og:image" content="/og.png">
+  <meta property="og:image" content="https://xmas-snowman.naokiondawork.workers.dev/og.png">
+  <meta property="og:url" content="https://xmas-snowman.naokiondawork.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:image" content="https://xmas-snowman.naokiondawork.workers.dev/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛄</text></svg>">
-  <link rel="stylesheet" href="/style.css?v=2">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="雪だるま">
+  <link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
   <canvas id="game" aria-label="雪原。ドラッグして雪玉をころがす"></canvas>
@@ -44,9 +50,10 @@
         <button type="button" class="btn-sub" id="btnAgain">もう一度つくる</button>
       </div>
       <button type="button" class="btn-text" id="btnBack">飾りつけにもどる</button>
+      <a class="hub-link" href="https://xmas-hub.naokiondawork.workers.dev/">🎁 ほかのクリスマスアプリ</a>
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/app.js?v=2"></script>
+  <script src="/app.js?v=3"></script>
 </body>
 </html>

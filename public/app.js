@@ -1,3 +1,4 @@
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 (() => {
   'use strict';
 
@@ -342,7 +343,7 @@
     for (const f of flakes) {
       g.fillStyle = 'rgba(255,255,255,.9)';
       g.beginPath();
-      g.arc(f.x * w, ((f.y + time * f.v) % 1.05) * h, f.s, 0, Math.PI * 2);
+      g.arc(f.x * w, ((f.y + (reduceMotion ? 0 : time) * f.v) % 1.05) * h, f.s, 0, Math.PI * 2);
       g.fill();
     }
   }
